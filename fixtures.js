@@ -30,3 +30,25 @@ export const FIXTURES = {
     networkJson: JSON.stringify({metadata:{description:"Assistant for Ready Shop."},llm_config:{model_name:"alibaba/qwen3.8-flash"},max_steps:12,tools:[{name:"shop_guide",function:{description:"Helps visitors find products and shipping info.",parameters:{type:"object",properties:{request:{type:"string"}},required:["request"]}},instructions:"Answer only from Ready Shop's published pages. If you do not know, say so.",tools:[]}]},null,2),
   },
 };
+
+// Demo presets: synthetic SaaS-style sites (labelled demo data, not live fetches).
+const preset = (domain, name, desc, pages, robots, llms) => ({
+  label: `${name} (demo preset)`, domain,
+  robotsTxt: robots, llmsTxt: llms,
+  sitemapXml: `<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p => `<url><loc>https://${domain}${p}</loc></url>`).join("")}</urlset>`,
+  homepageHtml: `<html lang="en"><head><title>${name}</title><meta name="description" content="${desc}"><link rel="canonical" href="https://${domain}/"></head><body><h1>${name}</h1><p>${desc}</p></body></html>`,
+  agentManifestJson: "", networkJson: "",
+});
+export const PRESETS = {
+  saas: preset("clouddesk.example", "CloudDesk SaaS", "Helpdesk software for small teams.",
+    ["/", "/pricing", "/docs", "/api"],
+    "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://clouddesk.example/sitemap.xml\n", ""),
+  ecommerce: preset("trailstore.example", "TrailStore", "Outdoor gear with clear shipping prices.",
+    ["/", "/products", "/shipping", "/returns"],
+    "User-agent: *\nAllow: /\n",
+    "# TrailStore\n\n> Outdoor gear.\n\n## Key pages\n\n- [Products](https://trailstore.example/products)\n"),
+  docs: preset("devdocs.example", "DevDocs API", "API documentation for developers.",
+    ["/", "/guides", "/reference", "/changelog"],
+    "User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://devdocs.example/sitemap.xml\n",
+    "# DevDocs API\n\n> API docs.\n\n## Key pages\n\n- [Guides](https://devdocs.example/guides)\n- [Reference](https://devdocs.example/reference)\n"),
+};

@@ -1,5 +1,6 @@
 import { auditSiteFiles, generateFixKit, verifyArtifacts } from "./audit.js";
-import { FIXTURES } from "./fixtures.js";
+import { FIXTURES, PRESETS } from "./fixtures.js";
+import { agentView, makeZip, fixKitZipFiles } from "./extras.js";
 
 export const App = {
   state: { input: null, audit: null, fixKit: null, verify: null, version: 0 },
@@ -58,6 +59,9 @@ function render() {
   $("#issues").innerHTML = audit.issues.length
     ? audit.issues.map(i => `<li class="issue ${i.severity}"><span class="sev">${i.severity}</span><span>${esc(i.fix)}</span></li>`).join("")
     : `<li class="issue ok"><span class="sev">ok</span><span>No issues found. This site is ready for agents.</span></li>`;
+  const sim = agentView(App.state.input || {}, audit, fixKit);
+  $("#sim-before").innerHTML = sim.before.map(l => `<li>${esc(l)}</li>`).join("");
+  $("#sim-after").innerHTML = (sim.after || []).map(l => `<li>${esc(l)}</li>`).join("");
   $("#crawlers").innerHTML = Object.entries(audit.aiCrawlers)
     .map(([n, s]) => `<span class="chip ${s}" title="${s}">${esc(n)} · ${s}</span>`).join("");
   const tabs = [["llmsTxt","llms.txt"],["robotsSnippet","robots snippet"],["agentManifestJson","agent-manifest.json"],["networkJson",fixKit.networkFileName],["checklist","Hosting checklist"]];
@@ -76,6 +80,17 @@ if (typeof document !== "undefined") {
     const fx = FIXTURES[b.dataset.fixture];
     fillInput(fx); App.page.audit({ ...fx });
   });
+  document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+    const fx = PRESETS[b.dataset.preset]; fillInput(fx); App.page.audit({ ...fx });
+  });
+  $("#zip-btn").onclick = () => {
+    if (!App.state.fixKit) return;
+    const blob = new Blob([makeZip(fixKitZipFiles(App.state.fixKit))], { type: "application/zip" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${(App.state.audit?.domain || "site").replace(/[^a-z0-9.-]+/gi, "-")}-agentready-fix-kit.zip`;
+    a.click(); URL.revokeObjectURL(a.href);
+  };
   $("#audit-btn").onclick = () => App.page.audit(readInput());
   $("#fetch-btn").onclick = async () => {
     const domain = $("#f-domain").value.trim().replace(/^https?:\/\//, "").split("/")[0];

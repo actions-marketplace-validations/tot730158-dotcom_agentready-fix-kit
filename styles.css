@@ -41,3 +41,11 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;resize:vertic
 .check.pass{color:#166534}.check.fail{color:#9b1c1c}
 footer{max-width:960px;margin:0 auto;padding:0 20px 48px;color:var(--muted)}
 code{background:#eef4f2;padding:1px 6px;border-radius:6px}
+
+.cta{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+.cta:hover{background:#115e59}
+.simulator{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.simulator{grid-template-columns:1fr}}
+.sim-col{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fdf2f2}
+.sim-col.after{background:#ecfdf5}
+.sim-col h4{margin:.2em 0 .6em}.sim-col ul{margin:0;padding-left:18px}
