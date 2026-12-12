@@ -84,8 +84,12 @@ node $SKILL/scripts/check_partner.mjs http://localhost:8080/agentready
   owners review and publish generated files themselves.
 - Pasted homepage HTML is scored as HTTPS (stated in the UI).
 
-## Hosted API version
+## Hosted Cloud / Batch API (Apify)
 
-Prefer an API over the browser UI? The same audit engine is available as a
-hosted Apify Actor: [AI Readiness & llms.txt Fix Kit](https://apify.com/ttt_823/ai-readiness-llms-fix-kit)
-— audit a domain and generate llms.txt / robots.txt fixes programmatically.
+[![Apify](https://img.shields.io/badge/Apify-ttt__823-blue)](https://apify.com/ttt_823)
+
+- [Grok PR Review](https://apify.com/ttt_823/grok-pr-review)
+- [AI Readiness & llms.txt Fix Kit](https://apify.com/ttt_823/ai-readiness-llms-fix-kit)
+- [Docs to RAG Chunks](https://apify.com/ttt_823/docs-to-rag-chunks)
+- [Pricing & Changelog Monitor](https://apify.com/ttt_823/pricing-changelog-monitor)
+- [B2B Tech-Stack & Hiring Signals](https://apify.com/ttt_823/b2b-techstack-hiring-signals)
