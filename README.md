@@ -83,3 +83,9 @@ node $SKILL/scripts/check_partner.mjs http://localhost:8080/agentready
 - No accounts, payments, scraping of private data, or editing anyone's website —
   owners review and publish generated files themselves.
 - Pasted homepage HTML is scored as HTTPS (stated in the UI).
+
+## Hosted API version
+
+Prefer an API over the browser UI? The same audit engine is available as a
+hosted Apify Actor: [AI Readiness & llms.txt Fix Kit](https://apify.com/ttt_823/ai-readiness-llms-fix-kit)
+— audit a domain and generate llms.txt / robots.txt fixes programmatically.
