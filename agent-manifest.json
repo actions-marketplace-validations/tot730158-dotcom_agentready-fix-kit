@@ -1,0 +1,81 @@
+{
+  "brand": "AgentReady Fix Kit Assistant",
+  "networks": [
+    {
+      "name": "agentready",
+      "front_man": "agentready_guide",
+      "hocon": "./agentready.network.json",
+      "description": "Audit any website for AI-agent readiness and generate the fix files.",
+      "tags": [
+        "agentified-website",
+        "llms-txt",
+        "robots",
+        "agent-manifest"
+      ],
+      "sample_queries": [
+        "Audit the example site on this page and explain its score",
+        "What should a small shop fix first to be readable by agents?",
+        "Generate a fix kit for the site I pasted and verify the files",
+        "Can you edit my website for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call our shared reads through the bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentready",
+    "front_man": "agentready_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentready",
+        "front_man": "agentready_guide",
+        "aliases": [
+          "agentready",
+          "agentready_guide"
+        ],
+        "url": "agentready"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "audit_site_files",
+      "generate_fix_kit",
+      "verify_artifacts",
+      "get_audit_state"
+    ]
+  }
+}

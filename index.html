@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentReady Fix Kit — make any website readable by AI agents</title>
+<meta name="description" content="Audit how ready a website is for AI agents — llms.txt, robots AI-crawler rules, sitemap, JSON-LD, agent-manifest — and generate the fix files. Other agents can call it too.">
+<link rel="canonical" href="./">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AgentReady Fix Kit","applicationCategory":"DeveloperApplication","description":"Audits websites for AI-agent readiness and generates llms.txt, robots, agent-manifest and network fix files."}</script>
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Open agentic web · infrastructure</p>
+  <h1>Every website will need to be readable by agents.<br>Most aren't. <span class="accent">This site fixes that.</span></h1>
+  <p class="lede">Paste a site's public files — or try an example — and a multi-agent network audits its
+  llms.txt, AI-crawler rules, sitemap, JSON-LD and agent-manifest, then <strong>generates the fix files</strong>.
+  No API key needed for the audit. Other agentic websites can call this site as a peer.</p>
+  <div class="samples">
+    <button data-fixture="bare">▶ Bare site</button>
+    <button data-fixture="partial">▶ Partial site</button>
+    <button data-fixture="ready">▶ Agent-ready site</button>
+  </div>
+</header>
+
+<main>
+<section class="card" aria-labelledby="audit-heading">
+  <h2 id="audit-heading">1 · Audit a site</h2>
+  <p class="muted">Browsers can't fetch most sites directly (CORS), so paste mode is the honest default:
+  everything runs locally in your browser. Fetch works where the target sends CORS headers — try an
+  agentic website. Pasted homepage HTML is scored as HTTPS.</p>
+  <label>Domain <span class="row"><input id="f-domain" placeholder="example.com" autocomplete="off">
+  <button id="fetch-btn" type="button">Try fetch</button></span></label>
+  <p id="fetch-note" class="muted" role="status"></p>
+  <div class="grid">
+    <label>robots.txt<textarea id="f-robotsTxt" rows="6" spellcheck="false"></textarea></label>
+    <label>llms.txt<textarea id="f-llmsTxt" rows="6" spellcheck="false"></textarea></label>
+    <label>sitemap.xml<textarea id="f-sitemapXml" rows="6" spellcheck="false"></textarea></label>
+    <label>Homepage HTML<textarea id="f-homepageHtml" rows="6" spellcheck="false"></textarea></label>
+    <label>agent-manifest.json<textarea id="f-agentManifestJson" rows="6" spellcheck="false"></textarea></label>
+    <label>&lt;network&gt;.network.json<textarea id="f-networkJson" rows="6" spellcheck="false"></textarea></label>
+  </div>
+  <button id="audit-btn" class="primary">Audit + generate fix kit</button>
+</section>
+
+<section class="card" id="results" aria-labelledby="results-heading" hidden>
+  <h2 id="results-heading">2 · Report</h2>
+  <div class="report-top">
+    <div id="score-ring" class="ring"><div><span id="score-num">–</span><small>/ 100</small></div></div>
+    <div><h3 id="score-domain"></h3><p id="score-verdict"></p></div>
+  </div>
+  <h3>Issues, most important first</h3>
+  <ul id="issues" class="issues"></ul>
+  <h3>AI crawlers in robots.txt</h3>
+  <div id="crawlers" class="chips"></div>
+
+  <h2>3 · Fix kit — generated for this site</h2>
+  <div id="kit-tabs" class="tabs"></div>
+  <div class="kit-head"><span id="kit-filename" class="muted"></span>
+    <span><button id="copy-btn">Copy</button> <button id="download-btn">Download</button></span></div>
+  <pre id="kit-body" class="kit"></pre>
+  <div id="verify"></div>
+</section>
+
+<section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">4 · Ask the agent network</h2>
+  <p>Four agents — guide, auditor, fixer, verifier — run in your browser and call the same deterministic
+  tools above. Bring your own LLM key (Otari, OpenRouter, …) in the settings; the audit itself needs no key.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing is sent anywhere else.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>For other agents</h2>
+  <p>This is an open agentic website: <a href="agent-manifest.json">agent-manifest.json</a> ·
+  <a href="agentready.network.json">agentready.network.json</a> · <a href="llms.txt">llms.txt</a>.
+  Peer sites can run our network and call the shared reads
+  <code>audit_site_files</code>, <code>generate_fix_kit</code> and <code>verify_artifacts</code> through the action bridge.</p>
+</section>
+</main>
+<footer><p>AgentReady Fix Kit — open source, static site, visitor's own key. Built for the Open Agentic Web Challenge.</p></footer>
+</body>
+</html>

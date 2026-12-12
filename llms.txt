@@ -1,0 +1,10 @@
+# AgentReady Fix Kit
+
+> Audits any website for AI-agent readiness (llms.txt, robots AI-crawler rules, sitemap, JSON-LD, agent-manifest) and generates the fix files. Other agentic websites can call its audit as a peer.
+
+## Key pages
+
+- [Homepage](index.html)
+- [Agent manifest](agent-manifest.json)
+- [Agent network](agentready.network.json)
+- [README](README.md)

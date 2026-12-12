@@ -1,0 +1,32 @@
+// Bundled example sites so the demo always works (browser CORS blocks most live fetches).
+export const FIXTURES = {
+  bare: {
+    label: "Bare site — invisible to agents",
+    domain: "bare-bakery.example",
+    robotsTxt: "User-agent: *\nDisallow: /admin/\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n",
+    llmsTxt: "",
+    sitemapXml: "",
+    homepageHtml: "<html><head><title>Bare Bakery</title></head><body><h1>Bare Bakery</h1><p>Fresh bread daily.</p></body></html>",
+    agentManifestJson: "", networkJson: "",
+  },
+  partial: {
+    label: "Partial — some signals, no agent files",
+    domain: "partial-studio.example",
+    robotsTxt: "User-agent: *\nAllow: /\n\nSitemap: https://partial-studio.example/sitemap.xml\n",
+    llmsTxt: "# Partial Studio\n\n> A design studio for small brands.\n\n## Key pages\n\n- [Homepage](https://partial-studio.example/)\n- [Work](https://partial-studio.example/work)\n",
+    sitemapXml: '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://partial-studio.example/</loc></url><url><loc>https://partial-studio.example/work</loc></url><url><loc>https://partial-studio.example/contact</loc></url></urlset>',
+    homepageHtml: '<html lang="en"><head><title>Partial Studio — Design for small brands</title><meta name="description" content="A design studio helping small brands look credible online."><link rel="canonical" href="https://partial-studio.example/"></head><body><h1>Design for small brands</h1></body></html>',
+    agentManifestJson: "", networkJson: "",
+  },
+  ready: {
+    label: "Agent-ready — full marks target",
+    domain: "ready-shop.example",
+    robotsTxt: ["GPTBot","ChatGPT-User","OAI-SearchBot","ClaudeBot","Claude-User","anthropic-ai","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Bytespider","Meta-ExternalAgent","Applebot-Extended","cohere-ai"]
+      .map(n=>`User-agent: ${n}\nAllow: /\n`).join("\n") + "\nSitemap: https://ready-shop.example/sitemap.xml\n",
+    llmsTxt: "# Ready Shop\n\n> A small shop selling trail gear, readable by humans and agents.\n\n## Key pages\n\n- [Homepage](https://ready-shop.example/)\n- [Products](https://ready-shop.example/products)\n- [Shipping](https://ready-shop.example/shipping)\n",
+    sitemapXml: '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ready-shop.example/</loc></url><url><loc>https://ready-shop.example/products</loc></url><url><loc>https://ready-shop.example/shipping</loc></url></urlset>',
+    homepageHtml: '<html lang="en"><head><title>Ready Shop — Trail gear</title><meta name="description" content="Trail gear for weekend hikers, with clear prices and shipping."><link rel="canonical" href="https://ready-shop.example/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ready Shop"}</script></head><body><h1>Trail gear, clearly priced</h1></body></html>',
+    agentManifestJson: JSON.stringify({brand:"Ready Shop Assistant",networks:[{name:"ready_shop",front_man:"shop_guide",hocon:"./ready_shop.network.json",description:"Ask Ready Shop about products and shipping.",sample_queries:["What do you sell?"]}],llm_router:{base_url:"https://api.otari.ai/api/v1",byok_router:"https://api.otari.ai/api/v1"},allowed_peers:[],peer_policy:{mode:"closed"}},null,2),
+    networkJson: JSON.stringify({metadata:{description:"Assistant for Ready Shop."},llm_config:{model_name:"alibaba/qwen3.8-flash"},max_steps:12,tools:[{name:"shop_guide",function:{description:"Helps visitors find products and shipping info.",parameters:{type:"object",properties:{request:{type:"string"}},required:["request"]}},instructions:"Answer only from Ready Shop's published pages. If you do not know, say so.",tools:[]}]},null,2),
+  },
+};

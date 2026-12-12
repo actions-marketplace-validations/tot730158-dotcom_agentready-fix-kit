@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentready",
+      "front_man": "agentready_guide",
+      "aliases": [
+        "agentready",
+        "agentready_guide"
+      ],
+      "url": "agentready"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
