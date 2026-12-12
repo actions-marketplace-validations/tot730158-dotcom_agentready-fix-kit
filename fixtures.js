@@ -29,6 +29,15 @@ export const FIXTURES = {
     agentManifestJson: JSON.stringify({brand:"Ready Shop Assistant",networks:[{name:"ready_shop",front_man:"shop_guide",hocon:"./ready_shop.network.json",description:"Ask Ready Shop about products and shipping.",sample_queries:["What do you sell?"]}],llm_router:{base_url:"https://api.otari.ai/api/v1",byok_router:"https://api.otari.ai/api/v1"},allowed_peers:[],peer_policy:{mode:"closed"}},null,2),
     networkJson: JSON.stringify({metadata:{description:"Assistant for Ready Shop."},llm_config:{model_name:"alibaba/qwen3.8-flash"},max_steps:12,tools:[{name:"shop_guide",function:{description:"Helps visitors find products and shipping info.",parameters:{type:"object",properties:{request:{type:"string"}},required:["request"]}},instructions:"Answer only from Ready Shop's published pages. If you do not know, say so.",tools:[]}]},null,2),
   },
+  enterprise: {
+    label: "Real-World Enterprise Sample — large multi-section site",
+    domain: "enterprise.example",
+    robotsTxt: "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /checkout/\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://enterprise.example/sitemap.xml\n",
+    llmsTxt: "# Enterprise Example\n\n> Global enterprise platform: products, support, developers and trust centre.\n\n## Key pages\n\n- [Products](https://enterprise.example/products)\n- [Pricing](https://enterprise.example/pricing)\n- [Developers](https://enterprise.example/developers)\n- [Support](https://enterprise.example/support)\n- [Trust](https://enterprise.example/trust)\n",
+    sitemapXml: '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://enterprise.example/</loc></url><url><loc>https://enterprise.example/products</loc></url><url><loc>https://enterprise.example/pricing</loc></url><url><loc>https://enterprise.example/developers</loc></url><url><loc>https://enterprise.example/support</loc></url><url><loc>https://enterprise.example/trust</loc></url><url><loc>https://enterprise.example/about</loc></url><url><loc>https://enterprise.example/careers</loc></url></urlset>',
+    homepageHtml: '<html lang="en"><head><title>Enterprise Example — Global Platform</title><meta name="description" content="Enterprise platform for products, developers, support and trust."><link rel="canonical" href="https://enterprise.example/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Enterprise Example"}</script></head><body><h1>Enterprise platform</h1></body></html>',
+    agentManifestJson: "", networkJson: "",
+  },
 };
 
 // Demo presets: synthetic SaaS-style sites (labelled demo data, not live fetches).

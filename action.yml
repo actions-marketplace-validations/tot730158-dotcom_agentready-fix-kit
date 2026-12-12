@@ -1,0 +1,32 @@
+name: "AgentReady Fix Kit"
+description: "Audit a website for AI-agent readiness (llms.txt, robots AI-crawler rules, sitemap, JSON-LD) on every deploy."
+author: "tot730158-dotcom"
+branding:
+  icon: "check-circle"
+  color: "green"
+inputs:
+  domain:
+    description: "Domain to audit, e.g. example.com"
+    required: true
+  apify-actor:
+    description: "Optional Apify Actor for full multi-page cloud crawls"
+    required: false
+    default: "ttt_823/ai-readiness-llms-fix-kit"
+outputs:
+  score:
+    description: "Agent-readiness score 0-100 (file-presence checks)"
+    value: ${{ steps.audit.outputs.score }}
+runs:
+  using: "composite"
+  steps:
+    - id: audit
+      shell: bash
+      run: |
+        domain="${{ inputs.domain }}"; score=0
+        for path in llms.txt robots.txt sitemap.xml; do
+          if curl -fsSL --max-time 15 "https://$domain/$path" -o /tmp/f 2>/dev/null && [ -s /tmp/f ]; then score=$((score+25)); echo "ok $path"; else echo "missing $path"; fi
+        done
+        if curl -fsSL --max-time 15 "https://$domain/" 2>/dev/null | grep -qi 'application/ld+json'; then score=$((score+25)); echo "ok json-ld"; else echo "missing json-ld"; fi
+        echo "AgentReady score: $score/100 for $domain"
+        echo "Full multi-page cloud crawl: https://apify.com/${{ inputs.apify-actor }}"
+        echo "score=$score" >> "$GITHUB_OUTPUT"
