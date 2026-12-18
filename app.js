@@ -5,7 +5,38 @@ import { agentView, makeZip, fixKitZipFiles } from "./extras.js";
 export const App = {
   state: { input: null, audit: null, fixKit: null, verify: null, version: 0 },
   page: {
-    getState() {
+    async getState() {
+      // The agent runtime runs site actions in a Web Worker with its own App
+      // instance (Workers have no localStorage). The page persists each audit
+      // to IndexedDB, which Workers can read, so agents see what the visitor
+      // sees on the page (e.g. after clicking a sample).
+      try {
+        let saved = null;
+        try {
+          const raw = localStorage.getItem("agentready-state");
+          if (raw) saved = JSON.parse(raw);
+        } catch {}
+        if (!saved && typeof indexedDB !== "undefined") {
+          saved = await new Promise(resolve => {
+            const open = indexedDB.open("agentready", 1);
+            open.onupgradeneeded = () => open.result.createObjectStore("kv");
+            open.onerror = () => resolve(null);
+            open.onsuccess = () => {
+              try {
+                const req = open.result.transaction("kv").objectStore("kv").get("state");
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => resolve(null);
+              } catch { resolve(null); }
+            };
+            setTimeout(() => resolve(null), 800);
+          });
+        }
+        if (saved && saved.version > App.state.version) {
+          App.state.input = saved.input; App.state.audit = saved.audit;
+          App.state.fixKit = saved.fixKit; App.state.verify = saved.verify;
+          App.state.version = saved.version;
+        }
+      } catch {}
       const s = App.state;
       return { version: s.version, hasAudit: !!s.audit,
         domain: s.audit?.domain || null, score: s.audit?.score ?? null,
@@ -19,6 +50,19 @@ export const App = {
       App.state.verify = verifyArtifacts({ agentManifestJson: App.state.fixKit.agentManifestJson,
         networkJson: App.state.fixKit.networkJson, llmsTxt: App.state.fixKit.llmsTxt });
       App.state.version++;
+      try {
+        const snapshot = {
+          version: App.state.version, input: App.state.input,
+          audit: App.state.audit, fixKit: App.state.fixKit, verify: App.state.verify };
+        try { localStorage.setItem("agentready-state", JSON.stringify(snapshot)); } catch {}
+        if (typeof indexedDB !== "undefined") {
+          const open = indexedDB.open("agentready", 1);
+          open.onupgradeneeded = () => open.result.createObjectStore("kv");
+          open.onsuccess = () => {
+            try { open.result.transaction("kv", "readwrite").objectStore("kv").put(snapshot, "state"); } catch {}
+          };
+        }
+      } catch {}
       if (typeof document !== "undefined") render();
       const { _sitemapUrls, ...pub } = audit;
       return { ok: true, ...pub, fixKit: App.state.fixKit, verifyGenerated: App.state.verify };
