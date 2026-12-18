@@ -6,6 +6,20 @@ export const App = {
   state: { input: null, audit: null, fixKit: null, verify: null, version: 0 },
   page: {
     getState() {
+      // The agent runtime runs in a sandbox worker with its own App instance;
+      // sync the latest audit through localStorage so agents see what the
+      // visitor sees on the page (e.g. after clicking a sample).
+      try {
+        const raw = localStorage.getItem("agentready-state");
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && saved.version > App.state.version) {
+            App.state.input = saved.input; App.state.audit = saved.audit;
+            App.state.fixKit = saved.fixKit; App.state.verify = saved.verify;
+            App.state.version = saved.version;
+          }
+        }
+      } catch {}
       const s = App.state;
       return { version: s.version, hasAudit: !!s.audit,
         domain: s.audit?.domain || null, score: s.audit?.score ?? null,
@@ -19,6 +33,11 @@ export const App = {
       App.state.verify = verifyArtifacts({ agentManifestJson: App.state.fixKit.agentManifestJson,
         networkJson: App.state.fixKit.networkJson, llmsTxt: App.state.fixKit.llmsTxt });
       App.state.version++;
+      try {
+        localStorage.setItem("agentready-state", JSON.stringify({
+          version: App.state.version, input: App.state.input,
+          audit: App.state.audit, fixKit: App.state.fixKit, verify: App.state.verify }));
+      } catch {}
       if (typeof document !== "undefined") render();
       const { _sitemapUrls, ...pub } = audit;
       return { ok: true, ...pub, fixKit: App.state.fixKit, verifyGenerated: App.state.verify };
